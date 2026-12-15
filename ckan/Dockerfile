@@ -1,12 +1,12 @@
 # Image not available through Docker Hub.
-# 
+#
 # Custom build with a higher python version through ckan-docker-base
 # git clone git@github.com:ckan/ckan-docker-base.git
 # ./build.sh build 2.11 3.11
-# 
+#
 # Higher Python version is a requirement due to our mail service using Amazon SES as a provider and it requiring a higher TLS version than the default image Python version provides
 # more info on email: https://docs.ckan.org/en/2.12/extensions/plugins-toolkit.html#ckan.plugins.toolkit.ckan.plugins.toolkit.mail_user
-FROM ckan/ckan-base:2.11.6-py3.11
+FROM ckan/ckan-base:2.11.7-py3.11
 
 # Install any extensions needed by your CKAN instance
 # See Dockerfile.dev for more details and examples
@@ -25,7 +25,7 @@ RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckane
 RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-fluent.git@2.1.0#egg=ckanext-fluent
 
 ### Benap ###
-RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-benap.git@7.0.1#egg=ckanext-benap
+RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-benap.git@7.0.2#egg=ckanext-benap
 
 ### Hidegroups ###
 RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-hidegroups.git@2.0.0#egg=ckanext-hidegroups
@@ -40,7 +40,7 @@ RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckane
 RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-dcat.git@dcat-catalog-record#egg=ckanext-dcat
 
 ### custom DCAT (including MobilityDCAT) ###
-RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-dcat-be-napits.git@2.0.0#egg=ckanext-dcat-be-napits
+RUN  pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-dcat-be-napits.git@2.0.1#egg=ckanext-dcat-be-napits
 
 ### Harvester ###
 RUN pip3 install -e git+https://github.com/belgium-its-steering-committee/ckanext-harvest.git@v1.6.2-beits-1.0.0#egg=ckanext-harvest && \
